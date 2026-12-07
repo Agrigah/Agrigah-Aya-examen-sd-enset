@@ -1,0 +1,16 @@
+**/target/
+**/node_modules/
+interface-web/dist/
+.env
+.env.*
+!.env.example
+*.log
+.run/
+tmp/
+**/data/
+.idea/
+.vscode/
+*.iml
+__pycache__/
+*.tsbuildinfo
+.DS_Store
