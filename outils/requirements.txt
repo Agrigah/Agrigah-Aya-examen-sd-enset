@@ -1,0 +1,6 @@
+# Only required for automated screenshots and report export; runtime smoke scripts use stdlib.
+playwright>=1.50,<2
+reportlab>=4.2,<5
+pypdf>=5,<7
+PyMuPDF>=1.25,<2
+markdown-it-py>=3,<5
