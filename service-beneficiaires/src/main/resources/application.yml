@@ -1,0 +1,49 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: service-beneficiaires
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:9999}
+  datasource:
+    url: jdbc:h2:mem:beneficiary;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+  ai:
+    mcp:
+      server:
+        name: service-beneficiaires
+        version: 1.0.0
+        type: SYNC
+        sse-endpoint: /sse
+        sse-message-endpoint: /mcp/message
+axon:
+  axonserver:
+    servers: ${AXON_SERVERS:localhost:8124}
+    token: ${AXON_ACCESS_TOKEN:}
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
