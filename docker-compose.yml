@@ -1,0 +1,118 @@
+x-client-env: &client-env
+  CONFIG_SERVER_URL: http://service-configuration:9999
+  EUREKA_URL: http://service-annuaire:8761/eureka/
+x-service: &service
+  init: true
+  restart: unless-stopped
+  mem_limit: 512m
+  networks: [banking]
+
+services:
+  axon-server:
+    image: axoniq/axonserver:2024.2.6
+    hostname: axon-server
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+      AXONIQ_AXONSERVER_NAME: axon-server
+      AXONIQ_AXONSERVER_INTERNAL_HOSTNAME: axon-server
+      AXONIQ_AXONSERVER_HOSTNAME: ${AXON_HOSTNAME:-axon-server}
+      AXONIQ_AXONSERVER_DEVMODE_ENABLED: "true"
+    ports:
+      - "127.0.0.1:8024:8024"
+      - "127.0.0.1:8124:8124"
+    volumes:
+      - axon-data:/axonserver/data
+      - axon-events:/axonserver/events
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8024/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    networks: [banking]
+  service-configuration:
+    <<: *service
+    image: sahra-bank/service-configuration:local
+    build: {context: ., dockerfile: service-configuration/Dockerfile}
+    environment:
+      <<: *client-env
+      CONFIG_REPO: file:/app/depot-configuration
+    ports: ["127.0.0.1:9999:9999"]
+  service-annuaire:
+    <<: *service
+    image: sahra-bank/service-annuaire:local
+    build: {context: ., dockerfile: service-annuaire/Dockerfile}
+    environment: *client-env
+    ports: ["127.0.0.1:8761:8761"]
+    depends_on:
+      service-configuration: {condition: service_healthy}
+  service-beneficiaires:
+    <<: *service
+    image: sahra-bank/service-beneficiaires:local
+    build: {context: ., dockerfile: service-beneficiaires/Dockerfile}
+    environment:
+      <<: *client-env
+      AXON_SERVERS: axon-server:8124
+      AXON_ACCESS_TOKEN: ${AXON_ACCESS_TOKEN:-}
+    ports: ["127.0.0.1:8081:8081"]
+    depends_on:
+      service-configuration: {condition: service_healthy}
+      service-annuaire: {condition: service_healthy}
+      axon-server: {condition: service_healthy}
+  service-virements:
+    <<: *service
+    image: sahra-bank/service-virements:local
+    build: {context: ., dockerfile: service-virements/Dockerfile}
+    environment:
+      <<: *client-env
+      AXON_SERVERS: axon-server:8124
+      AXON_ACCESS_TOKEN: ${AXON_ACCESS_TOKEN:-}
+    ports: ["127.0.0.1:8082:8082"]
+    depends_on:
+      service-configuration: {condition: service_healthy}
+      service-annuaire: {condition: service_healthy}
+      axon-server: {condition: service_healthy}
+  service-assistant:
+    <<: *service
+    image: sahra-bank/service-assistant:local
+    build: {context: ., dockerfile: service-assistant/Dockerfile}
+    environment:
+      <<: *client-env
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-not-configured}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      BENEFICIARY_MCP_URL: http://service-beneficiaires:8081
+      TRANSFER_MCP_URL: http://service-virements:8082
+    ports: ["127.0.0.1:8083:8083"]
+    depends_on:
+      service-configuration: {condition: service_healthy}
+      service-annuaire: {condition: service_healthy}
+      service-beneficiaires: {condition: service_healthy}
+      service-virements: {condition: service_healthy}
+  service-passerelle:
+    <<: *service
+    image: sahra-bank/service-passerelle:local
+    build: {context: ., dockerfile: service-passerelle/Dockerfile}
+    environment:
+      <<: *client-env
+      FRONTEND_ORIGIN: http://localhost:3000
+    ports: ["127.0.0.1:8888:8888"]
+    depends_on:
+      service-configuration: {condition: service_healthy}
+      service-annuaire: {condition: service_healthy}
+      service-beneficiaires: {condition: service_healthy}
+      service-virements: {condition: service_healthy}
+      service-assistant: {condition: service_healthy}
+  interface-web:
+    init: true
+    restart: unless-stopped
+    image: sahra-bank/interface-web:local
+    build: {context: ., dockerfile: interface-web/Dockerfile}
+    ports: ["127.0.0.1:3000:80"]
+    depends_on:
+      service-passerelle: {condition: service_healthy}
+    networks: [banking]
+volumes:
+  axon-data:
+  axon-events:
+networks:
+  banking:
