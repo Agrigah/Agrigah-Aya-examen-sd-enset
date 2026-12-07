@@ -1,0 +1,78 @@
+@base = http://localhost:8888
+
+### Create beneficiary (24-digit RIB, valid key 25)
+# @name createBeneficiary
+POST {{base}}/api/beneficiaries
+Content-Type: application/json
+
+{"lastName":"Agrigah","firstName":"Aya","rib":"011780000000000000000125","personType":"PHYSICAL"}
+
+### Read all beneficiaries
+GET {{base}}/api/beneficiaries
+
+### Read legal-person beneficiaries
+GET {{base}}/api/beneficiaries?personType=LEGAL
+
+### Read the newly accepted beneficiary after projection
+GET {{base}}/api/beneficiaries/{{createBeneficiary.response.body.$.id}}
+
+### Invalid check key -> 400
+POST {{base}}/api/beneficiaries
+Content-Type: application/json
+
+{"lastName":"Test","firstName":"Invalid","rib":"011780000000000000000100","personType":"PHYSICAL"}
+
+### Duplicate RIB -> 409 (run after the first request)
+POST {{base}}/api/beneficiaries
+Content-Type: application/json
+
+{"lastName":"Autre","firstName":"Personne","rib":"011780000000000000000125","personType":"LEGAL"}
+
+### Create transfer -> 202, then PENDING in the read model
+# @name createTransfer
+POST {{base}}/api/transfers
+Content-Type: application/json
+
+{"beneficiaryId":"{{createBeneficiary.response.body.$.id}}","sourceRib":"011780000000000000000125","amount":250.00,"description":"Exemple de virement","type":"NORMAL"}
+
+### Query by status
+GET {{base}}/api/transfers?status=PENDING
+
+### Query by beneficiary
+GET {{base}}/api/transfers?beneficiaryId={{createBeneficiary.response.body.$.id}}
+
+### Query by transfer ID
+GET {{base}}/api/transfers/{{createTransfer.response.body.$.id}}
+
+### Execute PENDING transfer -> 202
+POST {{base}}/api/transfers/{{createTransfer.response.body.$.id}}/execute
+
+### Illegal EXECUTED -> CANCELED -> 409
+POST {{base}}/api/transfers/{{createTransfer.response.body.$.id}}/cancel
+
+### Illegal EXECUTED -> REJECTED -> 409
+POST {{base}}/api/transfers/{{createTransfer.response.body.$.id}}/reject
+
+### Amount exactly 100 -> 400
+POST {{base}}/api/transfers
+Content-Type: application/json
+
+{"beneficiaryId":"{{createBeneficiary.response.body.$.id}}","sourceRib":"011780000000000000000125","amount":100.00,"description":"Montant refusé","type":"NORMAL"}
+
+### Amount 500.01 > fake balance 500 -> 400
+POST {{base}}/api/transfers
+Content-Type: application/json
+
+{"beneficiaryId":"{{createBeneficiary.response.body.$.id}}","sourceRib":"011780000000000000000222","amount":500.01,"description":"Solde insuffisant","type":"INSTANT"}
+
+### Discovered read-only MCP tools
+GET {{base}}/api/chat/tools
+
+### Gemini + MCP; reuse sessionId to preserve history
+POST {{base}}/api/chat
+Content-Type: application/json
+
+{"sessionId":"8aabb86f-938f-47c7-9cac-68006c331cad","message":"Liste mes virements en attente, avec leurs identifiants et montants."}
+
+### Clear one conversation
+DELETE {{base}}/api/chat/8aabb86f-938f-47c7-9cac-68006c331cad
