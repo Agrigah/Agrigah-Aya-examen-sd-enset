@@ -182,17 +182,4 @@ Résultats consignés dans [documentation/validation-results.md](documentation/v
 
 Le mode actuel est un **mode développement avec vue de démonstration partagée** : pas d'authentification utilisateur. La proposition de production (Keycloak/OIDC, JWT, contrôle de propriété, TLS/mTLS, contrôle d'accès Axon, limitation de débit) est décrite dans [documentation/security.md](documentation/security.md) ; ces contrôles ne sont **pas** présentés comme implémentés.
 
-## Livrables
 
-- [Architecture](documentation/architecture.md) et [diagramme de classes](documentation/class-diagram.md) (Mermaid)
-- [Sécurité](documentation/security.md) et [déploiement](documentation/deployment.md)
-- [Requêtes HTTP](requests.http)
-- [HANDOFF.md](HANDOFF.md)
-- [Rapport PDF](livrable/pdf/rapport.pdf), [source Markdown](documentation/rapport.md), [captures](documentation/screenshots)
-
-## Limites connues
-
-- Solde et vérification de compte simulés ; aucune banque réelle n'est connectée.
-- Projections H2 en mémoire : recréées par relecture des événements à chaque redémarrage d'un service métier.
-- Pas d'authentification dans le mode actuel.
-- Pas d'historique de chat persistant au-delà de la session.
