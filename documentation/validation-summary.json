@@ -1,0 +1,98 @@
+{
+  "checkedAt": "2026-12-07T10:35:42.419437+00:00",
+  "junit": [
+    {
+      "suite": "ma.enset.beneficiary.BeneficiaryAggregateTest",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "ma.enset.beneficiary.BeneficiaryRestIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "ma.enset.beneficiary.QuerySerializationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "ma.enset.chat.ChatServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "ma.enset.gateway.GatewayRoutingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "ma.enset.transfer.TransferAggregateTest",
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "ma.enset.transfer.TransferRestIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "containers": [
+    {
+      "service": "axon-server",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "service-beneficiaires",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "service-assistant",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "service-configuration",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "service-annuaire",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "frontend",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "service-passerelle",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "service-virements",
+      "state": "running",
+      "health": "healthy"
+    }
+  ],
+  "runtimeChecks": 37,
+  "browserChecks": 9
+}

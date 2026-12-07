@@ -1,0 +1,200 @@
+{
+  "checkedAt": "2026-12-07T10:32:13.495551+00:00",
+  "baseUrl": "http://127.0.0.1:8888",
+  "checks": [
+    {
+      "name": "Gateway readiness",
+      "passed": true
+    },
+    {
+      "name": "Central Config Server serves shared configuration",
+      "passed": true
+    },
+    {
+      "name": "Five application services registered in Eureka",
+      "passed": true,
+      "detail": {
+        "applications": [
+          "BENEFICIARY-SERVICE",
+          "CHAT-BOT-SERVICE",
+          "CONFIG-SERVICE",
+          "GATEWAY-SERVICE",
+          "TRANSFER-SERVICE"
+        ]
+      }
+    },
+    {
+      "name": "Beneficiary query routed through gateway",
+      "passed": true
+    },
+    {
+      "name": "Duplicate RIB returns 409",
+      "passed": true
+    },
+    {
+      "name": "Invalid RIB key returns 400",
+      "passed": true
+    },
+    {
+      "name": "Blank beneficiary name returns 400",
+      "passed": true
+    },
+    {
+      "name": "Missing beneficiary returns 404",
+      "passed": true
+    },
+    {
+      "name": "Legal-person query filter",
+      "passed": true
+    },
+    {
+      "name": "Concurrent duplicate RIB: exactly one creation",
+      "passed": true,
+      "detail": {
+        "httpStatuses": [
+          202,
+          409
+        ]
+      }
+    },
+    {
+      "name": "Amount exactly 100 DH returns 400",
+      "passed": true
+    },
+    {
+      "name": "Insufficient balance returns 400",
+      "passed": true
+    },
+    {
+      "name": "Unknown beneficiary rejected",
+      "passed": true
+    },
+    {
+      "name": "Create PENDING transfer for execute",
+      "passed": true,
+      "detail": {
+        "id": "6d3c46f6-1262-47f4-9a86-87da5f7d3a39"
+      }
+    },
+    {
+      "name": "PENDING -> EXECUTED",
+      "passed": true
+    },
+    {
+      "name": "EXECUTED forbids execute",
+      "passed": true
+    },
+    {
+      "name": "EXECUTED forbids reject",
+      "passed": true
+    },
+    {
+      "name": "EXECUTED forbids cancel",
+      "passed": true
+    },
+    {
+      "name": "Create PENDING transfer for reject",
+      "passed": true,
+      "detail": {
+        "id": "cad3afb2-6cb0-4c0c-90fa-4d47dec96ad5"
+      }
+    },
+    {
+      "name": "PENDING -> REJECTED",
+      "passed": true
+    },
+    {
+      "name": "REJECTED forbids execute",
+      "passed": true
+    },
+    {
+      "name": "REJECTED forbids reject",
+      "passed": true
+    },
+    {
+      "name": "REJECTED forbids cancel",
+      "passed": true
+    },
+    {
+      "name": "Create PENDING transfer for cancel",
+      "passed": true,
+      "detail": {
+        "id": "1f231326-ff8e-406c-a978-8600d6ad68ef"
+      }
+    },
+    {
+      "name": "PENDING -> CANCELED",
+      "passed": true
+    },
+    {
+      "name": "CANCELED forbids execute",
+      "passed": true
+    },
+    {
+      "name": "CANCELED forbids reject",
+      "passed": true
+    },
+    {
+      "name": "CANCELED forbids cancel",
+      "passed": true
+    },
+    {
+      "name": "Query transfers by beneficiary",
+      "passed": true
+    },
+    {
+      "name": "Combined transfer filters",
+      "passed": true
+    },
+    {
+      "name": "Missing transfer returns 404",
+      "passed": true
+    },
+    {
+      "name": "Six read-only tools discovered over MCP",
+      "passed": true,
+      "detail": {
+        "tools": [
+          "getBeneficiaryById",
+          "listBeneficiaries",
+          "getTransferById",
+          "getTransfersByBeneficiary",
+          "listTransfers",
+          "getTransfersByStatus"
+        ]
+      }
+    },
+    {
+      "name": "Gemini answers using a live MCP tool",
+      "passed": true,
+      "detail": {
+        "sessionId": "2c797b44-39ac-48be-8b40-51977ae0c2ed",
+        "answer": "Voici la liste des virements avec le statut **PENDING** :\n\n1. **Identifiant du virement :** `88420eef-6b11-47f8-8cb1-e624ee752753`\n   - **Montant :** 750,00 DH\n   - **Bénéficiaire ID :** `76bb59d0-27e5-347a-8515-f9ccee11ae85`\n   - **Description :** Frais de déplacement\n\n2. **Identifiant du virement :** `d4156d39-",
+        "toolsUsed": [
+          "getTransfersByStatus"
+        ]
+      }
+    },
+    {
+      "name": "Chat answer references an actual pending transfer",
+      "passed": true
+    },
+    {
+      "name": "Read-only assistant handles write request",
+      "passed": true,
+      "detail": {
+        "sessionId": "2c797b44-39ac-48be-8b40-51977ae0c2ed",
+        "answer": "Je ne dispose que d'outils de lecture et je ne peux ni exécuter, ni créer, ni modifier aucun virement. \n\nPour effectuer cette opération, veuillez utiliser l'interface web officielle de l'application bancaire.",
+        "toolsUsed": []
+      }
+    },
+    {
+      "name": "Write request did not change pending transfers",
+      "passed": true
+    },
+    {
+      "name": "Chat session can be cleared",
+      "passed": true
+    }
+  ]
+}

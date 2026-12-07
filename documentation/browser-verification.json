@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-07T10:32:30.071666+00:00",
+  "baseUrl": "http://localhost:3000",
+  "passed": true,
+  "checks": [
+    "Live dashboard reads data through the gateway",
+    "Beneficiary person-type filtering",
+    "Invalid RIB surfaces a real backend validation error",
+    "Create and search a beneficiary in the browser",
+    "Insufficient balance displayed without closing the form",
+    "Create, execute and display a terminal transfer through the gateway",
+    "Chat UI receives a Gemini answer grounded in live MCP data",
+    "390px responsive layout and mobile navigation",
+    "No uncaught browser JavaScript errors"
+  ],
+  "javascriptErrors": []
+}
